@@ -44,7 +44,11 @@ docker push ghcr.io/msrogoncikmail/miniweb:latest
 
 From the k8lab control node (kubeconfig at `~/.kube/config`, `helm` already installed):
 ```bash
-helm upgrade --install miniweb ./chart -n miniweb --create-namespace
+# namespace is managed outside the chart (so we can mesh-label it)
+kubectl create namespace miniweb --dry-run=client -o yaml | kubectl apply -f -
+kubectl label namespace miniweb istio-injection=enabled --overwrite
+
+helm upgrade --install miniweb ./chart -n miniweb
 kubectl -n miniweb rollout status deploy/miniweb
 kubectl -n miniweb get pods -o wide          # 2/2 per pod (nginx + istio-proxy), spread across nodes
 ```

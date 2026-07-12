@@ -2,7 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ include "miniweb.name" . }}
-  namespace: {{ .Values.namespace.name }}
   labels:
     {{- include "miniweb.labels" . | nindent 4 }}
 spec:

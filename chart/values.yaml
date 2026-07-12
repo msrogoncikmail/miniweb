@@ -7,10 +7,8 @@ image:
   tag: latest          # pin to a digest/immutable tag for production
   pullPolicy: Always
 
-# The chart creates this namespace and (optionally) enrolls it in the Istio mesh.
-namespace:
-  name: miniweb
-  istioInjection: true
+# NOTE: the namespace is created + labeled (istio-injection=enabled) OUTSIDE the chart
+# (see the deploy commands), so resources land in whatever `-n` you install into.
 
 service:
   port: 80
