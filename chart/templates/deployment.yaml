@@ -42,10 +42,11 @@ spec:
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           securityContext:
+            # Stock nginx runs a root master that chowns its cache dirs and spawns
+            # workers as the 'nginx' user, so we do NOT drop capabilities here (that
+            # breaks startup). For a fully non-root container, switch the image to
+            # nginxinc/nginx-unprivileged on :8080 — a hardening step for later.
             allowPrivilegeEscalation: false
-            capabilities:
-              drop: ["ALL"]
-              add: ["NET_BIND_SERVICE"]   # nginx binds :80
             seccompProfile:
               type: RuntimeDefault
       # Spread replicas across nodes so load-balancing is visible.
