@@ -1,0 +1,25 @@
+# Default values for the miniweb chart. Override with -f or --set.
+
+replicaCount: 2
+
+image:
+  repository: ghcr.io/msrogoncikmail/miniweb
+  tag: latest          # pin to a digest/immutable tag for production
+  pullPolicy: Always
+
+# The chart creates this namespace and (optionally) enrolls it in the Istio mesh.
+namespace:
+  name: miniweb
+  istioInjection: true
+
+service:
+  port: 80
+
+ingress:
+  enabled: true
+  className: traefik    # k3s default ingress controller
+  host: app.k8s.lab     # resolved by the lab DNS VM -> Traefik node IP
+
+resources:
+  requests: {cpu: 10m, memory: 16Mi}
+  limits: {cpu: 100m, memory: 64Mi}

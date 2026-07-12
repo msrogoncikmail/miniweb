@@ -1,0 +1,6 @@
+apiVersion: v2
+name: miniweb
+description: A tiny static nginx site for the k8lab cluster
+type: application
+version: 0.1.0        # chart version (bump on chart changes)
+appVersion: "1.0.0"   # app version (informational)

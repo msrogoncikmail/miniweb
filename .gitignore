@@ -1,0 +1,3 @@
+# nothing to build locally; keep editor/OS cruft out
+.DS_Store
+*.swp

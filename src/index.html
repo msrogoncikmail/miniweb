@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>miniweb · k8lab</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0b1020; color: #e6e9f0;
+    }
+    .card {
+      max-width: 34rem; margin: 1.5rem; padding: 2.25rem 2.5rem; border-radius: 16px;
+      background: #141a2e; box-shadow: 0 10px 40px rgba(0,0,0,.35);
+      border: 1px solid #232c47;
+    }
+    h1 { margin: 0 0 .25rem; font-size: 1.6rem; }
+    p.lead { margin: 0 0 1.5rem; color: #97a1bd; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1rem; margin: 0; font-size: .95rem; }
+    dt { color: #7f8bb0; }
+    dd { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #8fe3b0; }
+    .tag { display: inline-block; margin-top: 1.5rem; padding: .2rem .6rem; border-radius: 999px;
+           background: #1d2740; color: #9fb2ff; font-size: .8rem; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>👋 miniweb</h1>
+    <p class="lead">A tiny static site on Kubernetes — served by nginx.</p>
+    <dl>
+      <dt>Pod</dt><dd>__POD_NAME__</dd>
+      <dt>Node</dt><dd>__NODE_NAME__</dd>
+    </dl>
+    <span class="tag">k8lab · refresh to see load-balancing</span>
+  </main>
+</body>
+</html>
