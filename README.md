@@ -71,7 +71,7 @@ helm template miniweb ./chart | less
   `curl -H 'Host: app.k8s.lab' http://10.20.0.10` or `curl http://app.k8s.lab` from a host
   using the lab DNS.
 - **From your laptop:** set up in the exposure step (host DNAT `public IP → Traefik` +
-  `/etc/hosts` `92.240.236.108 app.k8s.lab`), then browse `http://app.k8s.lab`.
+  `/etc/hosts` `<proxmox-ip> app.k8s.lab`), then browse `http://app.k8s.lab`.
 
 ## Optional next
 
